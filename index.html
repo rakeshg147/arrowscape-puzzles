@@ -20,15 +20,38 @@
       box-sizing: border-box;
     }
     h1 { color: #f4d03f; margin-bottom: 10px; }
+    .seed-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 20px 0;
+    }
     .seed {
       font-family: monospace;
       font-size: 1.5em;
       color: #f4d03f;
-      margin: 20px 0;
       background: rgba(244, 208, 63, 0.1);
       padding: 10px 20px;
       border-radius: 8px;
       user-select: all;
+    }
+    .copy-btn {
+      background: rgba(244, 208, 63, 0.2);
+      border: 1px solid #f4d03f;
+      color: #f4d03f;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+    .copy-btn:hover {
+      background: rgba(244, 208, 63, 0.3);
+    }
+    .copy-btn.copied {
+      background: #4ecdc4;
+      border-color: #4ecdc4;
+      color: #1a1a2e;
     }
     .time-to-beat {
       font-size: 1.3em;
@@ -69,7 +92,10 @@
 <body>
   <h1>Arrowscape</h1>
   <p>You've been challenged to solve puzzle:</p>
-  <p class="seed" id="seedDisplay">Loading...</p>
+  <div class="seed-container">
+    <span class="seed" id="seedDisplay">Loading...</span>
+    <button class="copy-btn" id="copyBtn">Copy</button>
+  </div>
   <p class="time-to-beat" id="timeDisplay" style="display: none;">
     Time to beat: <span class="time" id="timeValue"></span>
   </p>
@@ -107,6 +133,19 @@
         deepLink += '&time=' + time;
       }
       window.location.href = deepLink;
+    });
+
+    // Copy button functionality
+    document.getElementById('copyBtn').addEventListener('click', function() {
+      navigator.clipboard.writeText(seed).then(function() {
+        const btn = document.getElementById('copyBtn');
+        btn.textContent = 'Copied!';
+        btn.classList.add('copied');
+        setTimeout(function() {
+          btn.textContent = 'Copy';
+          btn.classList.remove('copied');
+        }, 2000);
+      });
     });
   </script>
 </body>
