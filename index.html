@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arrowscape - Open Puzzle</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #1a1a2e;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    h1 { color: #f4d03f; margin-bottom: 10px; }
+    .seed {
+      font-family: monospace;
+      font-size: 1.5em;
+      color: #f4d03f;
+      margin: 20px 0;
+      background: rgba(244, 208, 63, 0.1);
+      padding: 10px 20px;
+      border-radius: 8px;
+      user-select: all;
+    }
+    .time-to-beat {
+      font-size: 1.3em;
+      color: #4ecdc4;
+      margin: 15px 0;
+    }
+    .time-to-beat .time {
+      font-family: monospace;
+      font-size: 1.4em;
+      color: #f4d03f;
+    }
+    .btn {
+      display: inline-block;
+      margin: 10px;
+      padding: 15px 30px;
+      background: #f4d03f;
+      color: #1a1a2e;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      font-size: 16px;
+      transition: transform 0.1s;
+    }
+    .btn:hover { transform: scale(1.02); }
+    .btn:active { transform: scale(0.98); }
+    .btn-secondary {
+      background: transparent;
+      border: 2px solid #f4d03f;
+      color: #f4d03f;
+    }
+    .hint { color: #888; font-size: 14px; margin-top: 30px; }
+    .store-link { margin-top: 20px; }
+    .store-link a { color: #4ecdc4; }
+  </style>
+</head>
+<body>
+  <h1>Arrowscape</h1>
+  <p>You've been challenged to solve puzzle:</p>
+  <p class="seed" id="seedDisplay">Loading...</p>
+  <p class="time-to-beat" id="timeDisplay" style="display: none;">
+    Time to beat: <span class="time" id="timeValue"></span>
+  </p>
+
+  <button id="openApp" class="btn">Open in App</button>
+
+  <p class="store-link">
+    Don't have the app?
+    <a href="https://play.google.com/store/apps/details?id=com.ataraxianstudios.arrows" target="_blank">Get it on Google Play</a>
+  </p>
+
+  <p class="hint">Or copy the puzzle code above and enter it manually in Quick Play.</p>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const seed = params.get('seed') || 'UNKNOWN';
+    const time = params.get('time');
+
+    document.getElementById('seedDisplay').textContent = seed;
+
+    // Show time to beat if present
+    if (time) {
+      const seconds = parseInt(time);
+      const minutes = Math.floor(seconds / 60);
+      const secs = seconds % 60;
+      const timeStr = minutes + ':' + secs.toString().padStart(2, '0');
+      document.getElementById('timeValue').textContent = timeStr;
+      document.getElementById('timeDisplay').style.display = 'block';
+    }
+
+    document.getElementById('openApp').addEventListener('click', function() {
+      // Build deep link URL with all parameters
+      let deepLink = 'arrows://play?seed=' + seed;
+      if (time) {
+        deepLink += '&time=' + time;
+      }
+      window.location.href = deepLink;
+    });
+  </script>
+</body>
+</html>
