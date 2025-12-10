@@ -1,113 +1,259 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Arrowscape - Open Puzzle</title>
+  <title>Arrows & Snakes - Play Puzzle</title>
+  <meta name="description" content="You've been challenged to solve an Arrows & Snakes puzzle!">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
   <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       min-height: 100vh;
-      margin: 0;
-      background: #1a1a2e;
-      color: white;
+      background: #0a0a0a;
+      color: #ffffff;
       text-align: center;
-      padding: 20px;
-      box-sizing: border-box;
+      padding: 2rem;
+      line-height: 1.6;
     }
-    h1 { color: #f4d03f; margin-bottom: 10px; }
+
+    .container {
+      max-width: 500px;
+      width: 100%;
+    }
+
+    .card {
+      background: linear-gradient(145deg, #151515 0%, #0d0d0d 100%);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #ffffff 0%, #a0a0a0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      color: #888;
+      font-size: 1.1rem;
+      font-weight: 300;
+      margin-bottom: 2rem;
+    }
+
+    .seed-label {
+      color: #aaa;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 0.5rem;
+    }
+
     .seed-container {
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin: 20px 0;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
     }
+
     .seed {
-      font-family: monospace;
-      font-size: 1.5em;
-      color: #f4d03f;
-      background: rgba(244, 208, 63, 0.1);
-      padding: 10px 20px;
-      border-radius: 8px;
+      font-family: 'Outfit', monospace;
+      font-size: clamp(1.3rem, 4vw, 1.6rem);
+      font-weight: 600;
+      color: #3faaff;
+      background: rgba(63, 170, 255, 0.1);
+      padding: 0.75rem 1.25rem;
+      border-radius: 10px;
       user-select: all;
+      word-break: break-all;
     }
+
     .copy-btn {
-      background: rgba(244, 208, 63, 0.2);
-      border: 1px solid #f4d03f;
-      color: #f4d03f;
-      padding: 10px 15px;
-      border-radius: 8px;
+      background: rgba(63, 170, 255, 0.15);
+      border: 1px solid rgba(63, 170, 255, 0.3);
+      color: #3faaff;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
       cursor: pointer;
-      font-size: 14px;
-      transition: all 0.2s;
+      font-size: 0.9rem;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      white-space: nowrap;
     }
+
     .copy-btn:hover {
-      background: rgba(244, 208, 63, 0.3);
+      background: rgba(63, 170, 255, 0.25);
+      border-color: rgba(63, 170, 255, 0.5);
     }
+
     .copy-btn.copied {
-      background: #4ecdc4;
-      border-color: #4ecdc4;
-      color: #1a1a2e;
+      background: rgba(46, 204, 113, 0.2);
+      border-color: rgba(46, 204, 113, 0.4);
+      color: #2ecc71;
     }
+
     .time-to-beat {
-      font-size: 1.3em;
-      color: #4ecdc4;
-      margin: 15px 0;
+      display: none;
+      background: rgba(63, 170, 255, 0.1);
+      border: 1px solid rgba(63, 170, 255, 0.2);
+      border-radius: 12px;
+      padding: 1rem 1.5rem;
+      margin-bottom: 1.5rem;
     }
+
+    .time-to-beat .label {
+      color: #aaa;
+      font-size: 0.9rem;
+      margin-bottom: 0.25rem;
+    }
+
     .time-to-beat .time {
-      font-family: monospace;
-      font-size: 1.4em;
-      color: #f4d03f;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #3faaff;
     }
-    .btn {
-      display: inline-block;
-      margin: 10px;
-      padding: 15px 30px;
-      background: #f4d03f;
-      color: #1a1a2e;
+
+    .btn-primary {
+      display: block;
+      width: 100%;
+      padding: 1rem 2rem;
+      background: #ffffff;
+      color: #0a0a0a;
       text-decoration: none;
-      border-radius: 8px;
-      font-weight: bold;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      font-family: 'Outfit', sans-serif;
       cursor: pointer;
       border: none;
-      font-size: 16px;
-      transition: transform 0.1s;
+      transition: all 0.2s ease;
+      margin-bottom: 1rem;
     }
-    .btn:hover { transform: scale(1.02); }
-    .btn:active { transform: scale(0.98); }
+
+    .btn-primary:hover {
+      background: #e0e0e0;
+      transform: translateY(-2px);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
     .btn-secondary {
+      display: block;
+      width: 100%;
+      padding: 1rem 2rem;
       background: transparent;
-      border: 2px solid #f4d03f;
-      color: #f4d03f;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      transition: all 0.2s ease;
     }
-    .hint { color: #888; font-size: 14px; margin-top: 30px; }
-    .store-link { margin-top: 20px; }
-    .store-link a { color: #4ecdc4; }
+
+    .btn-secondary:hover {
+      border-color: rgba(255, 255, 255, 0.6);
+      transform: translateY(-2px);
+    }
+
+    .hint {
+      color: #666;
+      font-size: 0.85rem;
+      margin-top: 1.5rem;
+      line-height: 1.6;
+    }
+
+    .store-badges {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .store-badge {
+      height: 44px;
+      transition: transform 0.2s ease;
+    }
+
+    .store-badge:hover {
+      transform: translateY(-2px);
+    }
+
+    .footer {
+      margin-top: 2rem;
+      color: #444;
+      font-size: 0.8rem;
+    }
+
+    .footer a {
+      color: #666;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      color: #888;
+    }
   </style>
 </head>
 <body>
-  <h1>Arrowscape</h1>
-  <p>You've been challenged to solve puzzle:</p>
-  <div class="seed-container">
-    <span class="seed" id="seedDisplay">Loading...</span>
-    <button class="copy-btn" id="copyBtn">Copy</button>
+  <div class="container">
+    <div class="card">
+      <h1>Arrows & Snakes</h1>
+      <p class="subtitle">You've been challenged!</p>
+
+      <p class="seed-label">Puzzle Code</p>
+      <div class="seed-container">
+        <span class="seed" id="seedDisplay">Loading...</span>
+        <button class="copy-btn" id="copyBtn">Copy</button>
+      </div>
+
+      <div class="time-to-beat" id="timeDisplay">
+        <p class="label">Time to Beat</p>
+        <p class="time" id="timeValue"></p>
+      </div>
+
+      <button id="openApp" class="btn-primary">Open in App</button>
+      <a href="https://play.google.com/store/apps/details?id=com.ataraxianstudios.snakearrows" class="btn-secondary" id="getApp">Get the App</a>
+
+      <p class="hint">
+        Don't have the app? Download it from the Play Store, then tap "Open in App" or enter the puzzle code manually.
+      </p>
+    </div>
+
+    <div class="store-badges">
+      <a href="https://play.google.com/store/apps/details?id=com.ataraxianstudios.snakearrows">
+        <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" class="store-badge" height="60">
+      </a>
+    </div>
+
+    <div class="footer">
+      <a href="https://ataraxianstudios.com">Ataraxian Studios</a>
+    </div>
   </div>
-  <p class="time-to-beat" id="timeDisplay" style="display: none;">
-    Time to beat: <span class="time" id="timeValue"></span>
-  </p>
-
-  <button id="openApp" class="btn">Open in App</button>
-
-  <p class="store-link">
-    Don't have the app?
-    <a href="https://play.google.com/store/apps/details?id=com.ataraxianstudios.arrows" target="_blank">Get it on Google Play</a>
-  </p>
-
-  <p class="hint">Or copy the puzzle code above and enter it manually in Quick Play.</p>
 
   <script>
     const params = new URLSearchParams(window.location.search);
@@ -126,11 +272,11 @@
       document.getElementById('timeDisplay').style.display = 'block';
     }
 
+    // Open app with deep link
     document.getElementById('openApp').addEventListener('click', function() {
-      // Build deep link URL with all parameters
-      let deepLink = 'arrows://play?seed=' + seed;
+      let deepLink = 'arrows://play?seed=' + encodeURIComponent(seed);
       if (time) {
-        deepLink += '&time=' + time;
+        deepLink += '&time=' + encodeURIComponent(time);
       }
       window.location.href = deepLink;
     });
