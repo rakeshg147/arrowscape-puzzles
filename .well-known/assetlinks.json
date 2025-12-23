@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.ataraxianstudios.snakearrows",
+    "sha256_cert_fingerprints": ["F5:FA:4B:04:A7:5A:8E:A6:7D:57:80:9C:1B:FF:38:69:4C:6D:07:43:41:12:86:DD:D0:BA:02:80:1E:E5:5B:B1"]
+  }
+}]
