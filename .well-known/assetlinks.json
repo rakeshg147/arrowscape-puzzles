@@ -3,6 +3,6 @@
   "target": {
     "namespace": "android_app",
     "package_name": "com.ataraxianstudios.snakearrows",
-    "sha256_cert_fingerprints": ["F5:FA:4B:04:A7:5A:8E:A6:7D:57:80:9C:1B:FF:38:69:4C:6D:07:43:41:12:86:DD:D0:BA:02:80:1E:E5:5B:B1"]
+    "sha256_cert_fingerprints": ["04:75:72:12:55:38:82:A0:30:5A:15:16:E6:5D:83:3B:28:BE:69:CA:A1:CF:22:C9:3C:BF:1C:7E:27:6D:AD:8C"]
   }
 }]
